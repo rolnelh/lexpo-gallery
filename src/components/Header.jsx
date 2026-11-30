@@ -28,22 +28,23 @@ export default function Header() {
   };
 
   return (
-    <header className="font-generalsans sticky top-0 z-[1000] h-[72px] w-full border-b border-stone-100 bg-white/80 backdrop-blur-md px-[4%]">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between">
+    <header className="font-generalsans sticky top-0 z-[1000] h-[72px] w-full bg-transparent px-[4%]">
+      <div className="relative mx-auto my-2 flex h-[56px] max-w-7xl items-center justify-between rounded-full bg-white px-4 shadow-[0_2px_14px_rgba(30,58,42,0.06)] md:px-6">
         {/* Logo */}
         <div
           onClick={() => navigate("/")}
           className="flex cursor-pointer items-center gap-3 transition-opacity hover:opacity-80"
         >
-          
-
-          <span className="text-base font-bold tracking-tight text-black">
-            L'<span className="text-[#EF9F27]">Expo</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1E3A2A] text-[13px] font-bold text-[#DDF58A]">
+            E
+          </span>
+          <span className="text-base font-semibold tracking-tight text-[#121A15]">
+            L'Expo
           </span>
         </div>
 
         {/* Navigation Desktop */}
-        <nav className="hidden lg:flex items-center gap-8 tracking-tight text-black">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 tracking-tight text-black lg:flex">
           <NavLink to="/explorer">Découvrir les créations</NavLink>
           <NavLink to="/artisans">Nos Artisans</NavLink>
         </nav>
@@ -95,7 +96,7 @@ export default function Header() {
 
           <button
             onClick={() => navigate("/dashboard")}
-            className="group flex items-center gap-2 rounded-full bg-stone-950 px-5 py-2 text-[14px] font-normal text-white transition-all cursor-pointer"
+            className="group flex items-center gap-2 rounded-full bg-[#121A15] px-5 py-2 text-[14px] font-medium text-white transition-all cursor-pointer hover:bg-[#1E3A2A]"
           >
             {/* <span className="hidden xs:inline">Exposer mon travail</span> */}
             <span className="xs:hidden">Créer ma catalogue</span>
@@ -116,7 +117,7 @@ export default function Header() {
 
       {/* Menu Mobile */}
       <div
-        className={`absolute left-0 top-[72px] w-full border-b border-stone-100 bg-white p-6 shadow-xl transition-all duration-300 lg:hidden ${isMenuOpen
+        className={`absolute left-0 top-[72px] w-full bg-white p-6 shadow-xl transition-all duration-300 lg:hidden ${isMenuOpen
           ? "translate-y-0 opacity-100"
           : "-translate-y-10 opacity-0 pointer-events-none"
           }`}
