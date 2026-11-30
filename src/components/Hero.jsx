@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Palette, Scissors, Sparkles } from "lucide-react";
+import { ArrowRight, Gem, Leaf, Palette, Scissors } from "lucide-react";
 
 // Palette inspirée de la maquette : vert sauge, citron, noir-vert
 const C = {
@@ -34,7 +34,7 @@ export default function Hero() {
       >
         {/* Pastilles décoratives (desktop) */}
         <Bubble className="left-[5%] top-[60px]" bg={C.lime} fg={C.ink}>
-          <Sparkles size={16} />
+          <Leaf size={16} />
         </Bubble>
         <Bubble className="left-[11%] top-[170px]" bg="#fff" fg={C.sageDark} ring>
           <Scissors size={14} />
@@ -43,7 +43,7 @@ export default function Hero() {
           <Palette size={16} />
         </Bubble>
         <Bubble className="right-[4%] top-[170px]" bg={C.lime} fg={C.ink}>
-          <Sparkles size={14} />
+          <Gem size={14} />
         </Bubble>
 
         <h1
@@ -92,103 +92,67 @@ export default function Hero() {
           </button>
         </div>
 
-        {/* Bento */}
-        <div className="mx-auto mt-14 grid max-w-[1040px] grid-cols-2 items-end gap-3 text-left lg:grid-cols-[1fr_.62fr_1.4fr_.62fr_1fr]">
-          {/* Carte mission */}
-          <div
-            className="col-span-2 flex flex-col justify-between overflow-hidden lg:col-span-1 lg:h-[300px]"
-            style={{ background: C.sage, borderRadius: 24, color: C.sageDark }}
-          >
-            <img
-              src="/images/hero/tissage.jpg"
-              alt="Tissu kenté aux motifs géométriques"
-              loading="lazy"
-              className="h-[84px] w-full object-cover"
-            />
-            <div style={{ padding: 20 }}>
-              <div style={{ width: 44, height: 2, background: C.sageDark, marginBottom: 14 }} />
-              <p style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.35, margin: 0 }}>
-                Notre mission : donner à chaque artisan une vitrine
-                professionnelle, simple et durable.
-              </p>
-            </div>
-          </div>
-
-          {/* Stat 1 */}
-          <Stat
-            value="+500"
-            label="artisans africains nous font confiance"
-            bg={C.grey}
-            fg={C.ink}
-            className="h-[210px]"
+        {/* Bento : uniquement des images */}
+        <div className="mx-auto mt-14 grid max-w-[1040px] grid-cols-2 items-end gap-3 lg:grid-cols-[1fr_.62fr_1.4fr_.62fr_1fr]">
+          <Photo
+            src="/images/hero/tissage.jpg"
+            alt="Tissu kenté aux motifs géométriques"
+            className="col-span-2 h-[220px] lg:col-span-1 lg:h-[300px]"
+            radius={24}
           />
-
-          {/* Image centrale */}
-          <div
-            className="relative order-first col-span-2 h-[250px] overflow-hidden lg:order-none lg:col-span-1"
-            style={{ borderRadius: 24 }}
-          >
-            <div className="grid h-full grid-cols-2">
-              <img
-                src="/images/hero/poterie.jpg"
-                alt="Poteries en terre cuite"
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-              <img
-                src="/images/hero/vannerie.jpg"
-                alt="Paniers en raphia tressé"
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <button
-              onClick={() => navigate("/explorer")}
-              className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-semibold backdrop-blur-md"
-              style={{ background: "rgba(255,255,255,0.78)", color: C.ink, border: "none", cursor: "pointer" }}
-            >
-              Voir les créations
-              <ArrowUpRight size={14} />
-            </button>
-          </div>
-
-          {/* Stat 2 */}
-          <Stat
-            value="2 min"
-            label="pour créer votre catalogue en ligne"
-            bg={C.sage}
-            fg={C.sageDark}
+          <Photo
+            src="/images/hero/vannerie.jpg"
+            alt="Détail de paniers en raphia tressé"
             className="h-[210px]"
+            radius={24}
+            zoom={2.2}
+            position="50% 38%"
           />
-
-          {/* Portrait en arche */}
-          <div
-            className="col-span-2 h-[300px] overflow-hidden lg:col-span-1"
-            style={{ borderRadius: "140px 140px 24px 24px" }}
-          >
-            <img
-              src="/images/hero/savoir-faire.jpg"
-              alt="Mains d'un artisan tressant un panier"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <Photo
+            src="/images/hero/poterie.jpg"
+            alt="Poteries en terre cuite et objets sculptés en bois"
+            className="order-first col-span-2 h-[250px] cursor-pointer lg:order-none lg:col-span-1"
+            radius={24}
+            onClick={() => navigate("/explorer")}
+          />
+          <Photo
+            src="/images/hero/poterie.jpg"
+            alt="Détail d'une poterie ornée"
+            className="h-[210px]"
+            radius={24}
+            zoom={2.4}
+            position="85% 62%"
+          />
+          <Photo
+            src="/images/hero/savoir-faire.jpg"
+            alt="Mains d'un artisan tressant un panier"
+            className="col-span-2 h-[300px] lg:col-span-1"
+            radius="140px 140px 24px 24px"
+          />
         </div>
       </div>
     </section>
   );
 }
 
-function Stat({ value, label, bg, fg, className = "" }) {
+function Photo({ src, alt, className = "", radius, zoom = 1, position = "50% 50%", onClick }) {
   return (
     <div
-      className={`flex flex-col justify-end ${className}`}
-      style={{ background: bg, color: fg, borderRadius: 24, padding: 18 }}
+      className={`overflow-hidden ${className}`}
+      style={{ borderRadius: radius }}
+      onClick={onClick}
     >
-      <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1 }}>
-        {value}
-      </div>
-      <div style={{ fontSize: 11, lineHeight: 1.35, opacity: 0.7, marginTop: 8 }}>{label}</div>
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="h-full w-full object-cover"
+        style={{
+          objectPosition: position,
+          transform: zoom > 1 ? `scale(${zoom})` : undefined,
+          transformOrigin: position,
+        }}
+      />
     </div>
   );
 }
