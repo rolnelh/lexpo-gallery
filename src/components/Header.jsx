@@ -28,7 +28,7 @@ export default function Header() {
   };
 
   return (
-    <header className="font-generalsans sticky top-0 z-[1000] h-[72px] w-full bg-[#DCEBD2]/90 backdrop-blur-md px-[4%]">
+    <header className="font-generalsans sticky top-0 z-[1000] h-[72px] w-full bg-transparent px-[4%]">
       <div className="relative mx-auto my-2 flex h-[56px] max-w-7xl items-center justify-between rounded-full bg-white px-4 shadow-[0_2px_14px_rgba(30,58,42,0.06)] md:px-6">
         {/* Logo */}
         <div

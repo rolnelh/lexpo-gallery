@@ -19,7 +19,8 @@ export default function Hero() {
     <section
       style={{
         background: C.frame,
-        padding: "0 12px 12px",
+        padding: "84px 12px 12px",
+        marginTop: -72, // le header se pose sur le hero
         fontFamily: "'General Sans', sans-serif",
       }}
     >
@@ -28,28 +29,28 @@ export default function Hero() {
         style={{
           background: "#fff",
           borderRadius: 32,
-          padding: "72px 4% 40px",
+          padding: "40px 4% 28px",
           textAlign: "center",
         }}
       >
         {/* Pastilles décoratives (desktop) */}
-        <Bubble className="left-[5%] top-[60px]" bg={C.lime} fg={C.ink}>
+        <Bubble className="left-[5%] top-[40px]" bg={C.lime} fg={C.ink}>
           <Leaf size={16} />
         </Bubble>
-        <Bubble className="left-[11%] top-[170px]" bg="#fff" fg={C.sageDark} ring>
+        <Bubble className="left-[11%] top-[120px]" bg="#fff" fg={C.sageDark} ring>
           <Scissors size={14} />
         </Bubble>
-        <Bubble className="right-[9%] top-[70px]" bg={C.sageDark} fg="#fff" size={40}>
+        <Bubble className="right-[9%] top-[50px]" bg={C.sageDark} fg="#fff" size={40}>
           <Palette size={16} />
         </Bubble>
-        <Bubble className="right-[4%] top-[170px]" bg={C.lime} fg={C.ink}>
+        <Bubble className="right-[4%] top-[120px]" bg={C.lime} fg={C.ink}>
           <Gem size={14} />
         </Bubble>
 
         <h1
           style={{
             fontFamily: "'General Sans', sans-serif",
-            fontSize: "clamp(2.3rem, 5.6vw, 4.2rem)",
+            fontSize: "clamp(2.2rem, 5vw, 3.6rem)",
             fontWeight: 600,
             lineHeight: 1.05,
             letterSpacing: "-0.035em",
@@ -67,7 +68,7 @@ export default function Hero() {
             fontSize: 16,
             lineHeight: 1.6,
             maxWidth: 520,
-            margin: "22px auto 30px",
+            margin: "16px auto 22px",
           }}
         >
           Ne vous cachez plus derrière WhatsApp. Créez votre catalogue
@@ -93,17 +94,17 @@ export default function Hero() {
         </div>
 
         {/* Bento : uniquement des images */}
-        <div className="mx-auto mt-14 grid max-w-[1040px] grid-cols-2 items-end gap-3 lg:grid-cols-[1fr_.62fr_1.4fr_.62fr_1fr]">
+        <div className="mx-auto mt-8 grid max-w-[1040px] grid-cols-2 items-end gap-3 lg:grid-cols-[1fr_.62fr_1.4fr_.62fr_1fr]">
           <Photo
             src="/images/hero/tissage.jpg"
             alt="Tissu kenté aux motifs géométriques"
-            className="col-span-2 h-[220px] lg:col-span-1 lg:h-[300px]"
+            className="col-span-2 h-[220px] lg:col-span-1 lg:h-[260px]"
             radius={24}
           />
           <Photo
             src="/images/hero/vannerie.jpg"
             alt="Détail de paniers en raphia tressé"
-            className="h-[210px]"
+            className="h-[185px]"
             radius={24}
             zoom={2.2}
             position="50% 38%"
@@ -111,14 +112,14 @@ export default function Hero() {
           <Photo
             src="/images/hero/poterie.jpg"
             alt="Poteries en terre cuite et objets sculptés en bois"
-            className="order-first col-span-2 h-[250px] cursor-pointer lg:order-none lg:col-span-1"
+            className="order-first col-span-2 h-[225px] cursor-pointer lg:order-none lg:col-span-1"
             radius={24}
             onClick={() => navigate("/explorer")}
           />
           <Photo
             src="/images/hero/poterie.jpg"
             alt="Détail d'une poterie ornée"
-            className="h-[210px]"
+            className="h-[185px]"
             radius={24}
             zoom={2.4}
             position="85% 62%"
@@ -126,7 +127,7 @@ export default function Hero() {
           <Photo
             src="/images/hero/savoir-faire.jpg"
             alt="Mains d'un artisan tressant un panier"
-            className="col-span-2 h-[300px] lg:col-span-1"
+            className="col-span-2 h-[220px] lg:col-span-1 lg:h-[260px]"
             radius="140px 140px 24px 24px"
           />
         </div>
