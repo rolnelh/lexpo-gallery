@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Search } from "lucide-react";
 
-// Portraits d'artisans flottants autour du hero (desktop uniquement)
-const FLOATING_ARTISANS = [
-  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=200&auto=format&fit=crop&q=80",
+// Galerie artisanale du hero : paniers tressés, poterie, tissage kenté, geste d'artisan
+const CRAFT_CARDS = [
+  { src: "/images/hero/vannerie.jpg", label: "Vannerie", color: "#F3C969", alt: "Composition murale de paniers en raphia tressé", radius: "28px 120px 28px 28px", offset: 28 },
+  { src: "/images/hero/poterie.jpg", label: "Poterie", color: "#E9805B", alt: "Poteries en terre cuite et objets sculptés en bois", radius: "120px 120px 28px 28px", offset: 0 },
+  { src: "/images/hero/tissage.jpg", label: "Tissage", color: "#7FB77E", alt: "Tissu kenté aux motifs géométriques colorés", radius: "28px 28px 120px 28px", offset: 28 },
+  { src: "/images/hero/savoir-faire.jpg", label: "Savoir-faire", color: "#F6E7C1", alt: "Mains d'un artisan tressant un panier", radius: "28px 28px 28px 120px", offset: 0 },
 ];
 
 export default function Hero() {
@@ -25,7 +27,7 @@ export default function Hero() {
         position: "relative",
         overflow: "hidden",
         textAlign: "center",
-        padding: "80px 5% 120px",
+        padding: "80px 5% 80px",
         background: "#FBF6EC",
         fontFamily: "'General Sans', sans-serif",
       }}
@@ -36,56 +38,6 @@ export default function Hero() {
         className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
         style={{ background: "#EF9F27" }}
       />
-
-      {/* Portraits d'artisans flottants (desktop) */}
-      <div
-        className="hidden lg:block absolute overflow-hidden rounded-full ring-4 ring-white shadow-xl"
-        style={{
-          top: "8%",
-          right: "9%",
-          width: 120,
-          height: 120,
-          transform: "rotate(-4deg)",
-        }}
-      >
-        <img
-          src={FLOATING_ARTISANS[0]}
-          alt="Artisan"
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      <div
-        className="hidden lg:flex absolute items-center justify-center rounded-full bg-neutral-900 text-center text-[11px] font-bold leading-tight text-white shadow-lg"
-        style={{
-          top: "2%",
-          right: "27%",
-          width: 60,
-          height: 60,
-          transform: "rotate(-6deg)",
-        }}
-      >
-        +500
-        <br />
-        artisans
-      </div>
-
-      <div
-        className="hidden lg:block absolute overflow-hidden rounded-full ring-4 ring-white shadow-xl"
-        style={{
-          top: "52%",
-          right: "3%",
-          width: 96,
-          height: 96,
-          transform: "rotate(4deg)",
-        }}
-      >
-        <img
-          src={FLOATING_ARTISANS[1]}
-          alt="Artisan"
-          className="h-full w-full object-cover"
-        />
-      </div>
 
       <div style={{ position: "relative", zIndex: 1 }}>
         <div
@@ -240,6 +192,58 @@ export default function Hero() {
           Rejoindre la communauté
           <ArrowRight size={15} />
         </button>
+
+        {/* Galerie artisanale */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+            gap: 16,
+            maxWidth: 960,
+            margin: "64px auto 0",
+            textAlign: "left",
+          }}
+        >
+          {CRAFT_CARDS.map((c) => (
+            <figure
+              key={c.label}
+              className="hero-card"
+              style={{
+                position: "relative",
+                margin: 0,
+                aspectRatio: "3 / 4",
+                borderRadius: c.radius,
+                overflow: "hidden",
+                boxShadow: "0 18px 40px rgba(90,60,20,0.18)",
+                marginTop: c.offset,
+                marginBottom: 28 - c.offset,
+              }}
+            >
+              <img
+                src={c.src}
+                alt={c.alt}
+                loading="lazy"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
+              <figcaption
+                style={{
+                  position: "absolute",
+                  left: 14,
+                  bottom: 14,
+                  background: c.color,
+                  color: "#1f1a12",
+                  fontSize: 12,
+                  fontWeight: 600,
+                  padding: "6px 14px",
+                  borderRadius: 100,
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                }}
+              >
+                {c.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
